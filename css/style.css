@@ -1,10 +1,12 @@
-
-/* General layout */
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
 }
 
 body {
@@ -14,15 +16,12 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
 }
 
 #experience {
     position: relative;
-    width: 100vw;
-    height: 56.25vw;
-    max-width: 177.78vh;
-    max-height: 100vh;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
 }
 
@@ -38,10 +37,6 @@ button {
 
 button:hover {
     background-color: #94734e;
-}
-
-button:focus-visible {
-    outline: 2px solid #e5bd7d;
 }
 
 button:disabled {
@@ -80,7 +75,6 @@ button:disabled {
 }
 
 /* Introduction */
-
 #overlay {
     background-color: rgba(0, 0, 0, 0.4);
 }
@@ -102,7 +96,7 @@ button:disabled {
 }
 
 h1 {
-    font-size: 7vw;
+    font-size: 90px;
     font-weight: normal;
     letter-spacing: 6px;
     text-shadow: 0 2px 12px black;
@@ -135,7 +129,6 @@ h1 {
 }
 
 /* Elevator control panel */
-
 #controlPanel {
     position: absolute;
     top: 26%;
@@ -156,7 +149,7 @@ h1 {
     background-color: #29231d;
     color: #f4c477;
     font-family: monospace;
-    font-size: 1.6vw;
+    font-size: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -180,7 +173,7 @@ h1 {
     padding: 0;
     border-radius: 50%;
     background-color: #806347;
-    font-size: 0.9vw;
+    font-size: 12px;
 }
 
 .floorButton:disabled {
@@ -197,27 +190,22 @@ h1 {
     opacity: 1;
     box-shadow: 0 0 12px #e5bd7d;
 }
+
 #direction {
     position: absolute;
     bottom: 10%;
     width: 100%;
     text-align: center;
-    font-size: 1vw;
+    font-size: 13px;
 }
 
 /* Scene layout */
-
 #scene {
     z-index: 5;
 }
 
 #sceneShade {
-    background: linear-gradient(
-        rgba(0, 0, 0, 0.6),
-        transparent 45%,
-        transparent 65%,
-        rgba(0, 0, 0, 0.6)
-    );
+    background-color: rgba(0, 0, 0, 0.2);
     pointer-events: none;
 }
 
@@ -232,13 +220,13 @@ h1 {
 }
 
 #sceneTitle {
-    font-size: 4vw;
+    font-size: 50px;
     font-weight: normal;
     margin-bottom: 12px;
 }
 
 #sceneDescription {
-    font-size: 1.4vw;
+    font-size: 18px;
     line-height: 1.5;
 }
 
@@ -252,7 +240,7 @@ h1 {
     bottom: 7%;
     left: 5%;
     width: 65%;
-    font-size: 1.4vw;
+    font-size: 18px;
     font-style: italic;
     line-height: 1.5;
     text-shadow: 0 2px 6px black;
@@ -265,6 +253,12 @@ h1 {
     bottom: 5%;
     right: 5%;
     z-index: 3;
+}
+
+#returnButton:disabled {
+    background-color: #493a2c;
+    color: #8a7965;
+    opacity: 0.6;
 }
 
 /* Elevator doors */
@@ -297,7 +291,6 @@ h1 {
 }
 
 /* Ground floor: Beginning */
-
 #holdButton {
     position: absolute;
     top: 58%;
@@ -318,7 +311,6 @@ h1 {
 }
 
 /* Floor 1: Childhood */
-
 .object {
     position: absolute;
     padding: 0;
@@ -363,7 +355,9 @@ h1 {
 
 @keyframes fly {
     to {
-        transform: translate(65vw, -25vh) rotate(-25deg);
+        left: 81%;
+        top: 22%;
+        transform: rotate(-25deg);
         opacity: 0;
     }
 }
@@ -388,7 +382,6 @@ h1 {
 }
 
 /* Floor 2: Adolescence */
-
 #valuesContainer {
     position: absolute;
     top: 32%;
@@ -402,7 +395,7 @@ h1 {
 
 .valueButton {
     border-radius: 25px;
-    font-size: 1.1vw;
+    font-size: 14px;
 }
 
 .selected,
@@ -490,14 +483,13 @@ h1 {
 }
 
 /* Floor 5: Old Age */
-
 #stillnessMessage {
     position: absolute;
     top: 45%;
     left: 15%;
     width: 70%;
     text-align: center;
-    font-size: 2.5vw;
+    font-size: 32px;
     font-style: italic;
     text-shadow: 0 2px 8px black;
 }
@@ -511,7 +503,8 @@ h1 {
 
 @keyframes fall {
     to {
-        transform: translate(15vw, 110vh) rotate(300deg);
+        top: 110%;
+        transform: translateX(300%) rotate(300deg);
         opacity: 0;
     }
 }
@@ -537,13 +530,54 @@ h1 {
 }
 
 #ending h2 {
-    font-size: 4vw;
+    font-size: 50px;
     font-weight: normal;
 }
 
+#finalValues {
+    color: #e5bd7d;
+    font-style: italic;
+    line-height: 1.8;
+}
+
 /* Responsive design */
+@media screen and (min-aspect-ratio: 16/9) {
+
+    #experience {
+        width: auto;
+        height: 100%;
+    }
+}
 
 @media screen and (max-width: 900px) {
+
+    h1 {
+        font-size: 56px;
+    }
+
+    #sceneTitle,
+    #ending h2 {
+        font-size: 32px;
+    }
+
+    #sceneDescription,
+    #reflection,
+    .valueButton {
+        font-size: 13px;
+    }
+
+    #floorDisplay {
+        font-size: 14px;
+    }
+
+    .floorButton,
+    #direction {
+        font-size: 9px;
+    }
+
+    #stillnessMessage {
+        font-size: 22px;
+    }
 
     button {
         padding: 7px 10px;
@@ -563,9 +597,8 @@ h1 {
 
     #experience {
         width: 100%;
-        height: 85vh;
-        max-width: none;
-        max-height: none;
+        height: 85%;
+        aspect-ratio: auto;
     }
 
     h1 {
@@ -665,4 +698,3 @@ h1 {
         font-size: 30px;
     }
 }
-

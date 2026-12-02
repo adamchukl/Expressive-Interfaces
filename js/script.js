@@ -1,6 +1,4 @@
-
 // Get HTML elements
-
 function get(id) {
     return document.getElementById(id);
 }
@@ -16,7 +14,6 @@ let audio = document.getElementsByTagName("audio");
 let effects = get("effects");
 
 // Variables
-
 let currentFloor = -1;
 let travelling = false;
 let soundOn = true;
@@ -25,7 +22,6 @@ let holdTimer;
 let taskIndex = 0;
 
 // Floor information
-
 let names = [
     "Beginning",
     "Childhood",
@@ -45,11 +41,11 @@ let images = [
 ];
 
 let descriptions = [
-    "Every journey begins somewhere. Hold the light to take your first step.",
-    "The world was once full of wonder. Explore the toys around you.",
-    "Who are you becoming? Choose the values that matter to you.",
-    "Responsibilities keep arriving. There is always something more to do.",
-    "Some moments never truly disappear. Rediscover your memories.",
+    "Every journey begins somewhere. Hold the light for two seconds to take your first step.",
+    "The world was once full of wonder. Interact with a toy to rediscover your imagination.",
+    "Who are you becoming? Choose at least one value that matters to you.",
+    "Responsibilities keep arriving. Complete at least three tasks before moving forward.",
+    "Some moments never truly disappear. Reveal a photograph to rediscover your memories.",
     "There is nowhere else you need to be. Stay awhile and listen."
 ];
 
@@ -62,12 +58,12 @@ let sounds = [
     "oceanSound"
 ];
 
-// Audio functions
-
+// Set the audio volume
 for (let i = 0; i < audio.length; i++) {
     audio[i].volume = 0.4;
 }
 
+// Play sound
 function playSound(id) {
     if (soundOn && id != "") {
         get(id).play();
@@ -81,9 +77,9 @@ function stopSounds() {
     }
 }
 
+// Sound On/Off button
 get("soundButton").addEventListener("click", function() {
     soundOn = !soundOn;
-
     if (soundOn) {
         get("soundButton").innerHTML = "Sound On";
 
@@ -97,7 +93,6 @@ get("soundButton").addEventListener("click", function() {
 });
 
 // Begin journey
-
 get("startButton").addEventListener("click", function() {
     get("intro").style.display = "none";
     get("overlay").style.display = "none";
@@ -106,7 +101,6 @@ get("startButton").addEventListener("click", function() {
 });
 
 // Elevator navigation
-
 for (let i = 0; i < 6; i++) {
     get("floor" + i).addEventListener("click", function() {
         goToFloor(i);
@@ -114,7 +108,6 @@ for (let i = 0; i < 6; i++) {
 }
 
 function goToFloor(floor) {
-
     if (travelling || floor != currentFloor + 1) {
         return;
     }
@@ -122,37 +115,37 @@ function goToFloor(floor) {
     travelling = true;
     currentFloor = floor;
 
-    get("bottomMessage").innerHTML = "Going up...";
-
+    if (floor == 0) {
+        get("bottomMessage").innerHTML = "Opening doors...";
+    } else {
+        get("bottomMessage").innerHTML = "Going up...";
+}
+    // Disable all elevator buttons
     for (let i = 0; i < floorButtons.length; i++) {
         floorButtons[i].disabled = true;
         floorButtons[i].className = "floorButton";
     }
 
-    playSound("elevatorSound");
+    if (floor > 0) {
+        playSound("elevatorSound");
+    }
 
     setTimeout(function() {
 
         stopSounds();
 
-        if (floor == 0) {
-            get("floorDisplay").innerHTML = "G";
-        } else {
+        if (floor > 0) {
             get("floorDisplay").innerHTML = floor;
         }
 
         get("floor" + floor).className = "floorButton active";
-
         playSound("dingSound");
-
         openScene();
-
     }, 1500);
 }
+
 // Open scene
-
 function openScene() {
-
     get("sceneImage").src = "images/" + images[currentFloor] + ".png";
     get("sceneImage").alt = names[currentFloor];
     if (currentFloor == 1) {
@@ -170,11 +163,6 @@ function openScene() {
     }
 
     get("reflection").innerHTML = "";
-
-    for (let i = 0; i < floorContent.length; i++) {
-        floorContent[i].style.display = "none";
-    }
-
     get("scene").style.display = "block";
     get("returnButton").disabled = true;
 
@@ -195,7 +183,6 @@ function openScene() {
 
     setTimeout(function() {
         floorContent[currentFloor].style.display = "block";
-        get("returnButton").disabled = false;
         travelling = false;
 
         playSound(sounds[currentFloor]);
@@ -203,15 +190,12 @@ function openScene() {
         if (currentFloor == 5) {
             startOldAge();
         }
-
     }, 1650);
 }
 
 // Return to elevator
-
 function returnToElevator() {
-
-    if (travelling) {
+    if (travelling || currentFloor == 5 || get("returnButton").disabled) {
         return;
     }
 
@@ -229,38 +213,28 @@ function returnToElevator() {
     playSound("doorSound");
 
     setTimeout(function() {
-
         get("scene").style.display = "none";
         get("elevatorDoors").style.display = "none";
 
         effects.innerHTML = "";
 
         // Unlock the next floor
-
-        if (currentFloor < 5) {
-
-            get("floor" + (currentFloor + 1)).disabled = false;
-
-            get("bottomMessage").innerHTML =
-                "Another chapter of life awaits.";
-
-        }
+        get("floor" + (currentFloor + 1)).disabled = false;
+        get("bottomMessage").innerHTML = "Another chapter of life awaits.";
 
         travelling = false;
-
     }, 1500);
 }
 get("returnButton").addEventListener("click", returnToElevator);
 
 // Ground floor: Beginning
-
 function startHolding() {
-
     clearTimeout(holdTimer);
 
     holdTimer = setTimeout(function() {
         get("holdButton").innerHTML = "Life begins";
         get("reflection").innerHTML = "Every great journey starts with a small moment.";
+        get("returnButton").disabled = false;
     }, 2000);
 }
 
@@ -287,9 +261,7 @@ get("holdButton").addEventListener("keyup", stopHolding);
 get("holdButton").addEventListener("blur", stopHolding);
 
 // Floor 1: Childhood
-
 get("airplaneObject").addEventListener("click", function() {
-
     let plane = document.createElement("img");
 
     plane.src = "images/airplane.png";
@@ -298,6 +270,7 @@ get("airplaneObject").addEventListener("click", function() {
     effects.appendChild(plane);
 
     get("reflection").innerHTML = "Imagination once made the world feel endless.";
+    get("returnButton").disabled = false;
 
     setTimeout(function() {
         if (plane.parentNode == effects) {
@@ -307,7 +280,6 @@ get("airplaneObject").addEventListener("click", function() {
 });
 
 get("blocksObject").addEventListener("click", function() {
-
     let block = document.createElement("img");
 
     block.src = "images/blocks.png";
@@ -317,6 +289,7 @@ get("blocksObject").addEventListener("click", function() {
     effects.appendChild(block);
 
     get("reflection").innerHTML = "Happiness was once found in the simplest things.";
+    get("returnButton").disabled = false;
 
     setTimeout(function() {
         if (block.parentNode == effects) {
@@ -326,25 +299,25 @@ get("blocksObject").addEventListener("click", function() {
 });
 
 // Floor 2: Adolescence
-
 for (let i = 0; i < valueButtons.length; i++) {
-
     valueButtons[i].addEventListener("click", function() {
-
         if (valueButtons[i].className == "valueButton") {
             valueButtons[i].className = "valueButton selected";
         } else {
             valueButtons[i].className = "valueButton";
         }
 
-        get("reflection").innerHTML =
-            "Every choice becomes part of who you are.";
+        get("reflection").innerHTML = "Every choice becomes part of who you are.";
+        get("returnButton").disabled = true;
 
+        for (let j = 0; j < valueButtons.length; j++) {
+            if (valueButtons[j].className == "valueButton selected") {
+                get("returnButton").disabled = false;
+            }
+        }
     });
 }
-
 // Floor 3: Adulthood
-
 let tasks = [
     "Reply to emails",
     "Pay the bills",
@@ -357,8 +330,11 @@ let tasks = [
 ];
 
 get("taskButton").addEventListener("click", function() {
-
     taskIndex++;
+
+    if (taskIndex == 3) {
+        get("returnButton").disabled = false;
+    }
 
     if (taskIndex == tasks.length) {
         taskIndex = 0;
@@ -378,17 +354,17 @@ get("taskButton").addEventListener("click", function() {
     if (effects.children.length > 10) {
         effects.removeChild(effects.firstElementChild);
     }
-
     if (get("clockSound").playbackRate < 1.8) {
         get("clockSound").playbackRate += 0.1;
     }
+    if (get("clockSound").playbackRate > 1.8) {
+        get("clockSound").playbackRate = 1.8;
+    }
 
     get("reflection").innerHTML = "There will always be more work, but time keeps moving.";
-
 });
 
 // Floor 4: Middle Age
-
 let memoryMessages = [
     "Remember when happiness was as simple as playing?",
     "Remember discovering who you wanted to become?",
@@ -396,40 +372,29 @@ let memoryMessages = [
 ];
 
 for (let i = 0; i < memoryButtons.length; i++) {
-
     memoryButtons[i].addEventListener("click", function() {
-
         memoryPhotos[i].style.opacity = "1";
         memoryLabels[i].innerHTML = names[i + 1];
 
         get("reflection").innerHTML = memoryMessages[i];
-
+        get("returnButton").disabled = false;
     });
 }
 
 // Floor 5: Old Age
-
 function startOldAge() {
-
     createLeaf();
 
     leafTimer = setInterval(createLeaf, 1800);
 
     setTimeout(function() {
-
-        get("stillnessMessage").innerHTML =
-            "You have all the time you need.";
-
-        get("reflection").innerHTML =
-            "Sometimes, doing nothing is enough.";
-
+        get("stillnessMessage").innerHTML = "You have all the time you need.";
+        get("reflection").innerHTML = "Sometimes, doing nothing is enough.";
         get("finishButton").style.display = "block";
-
     }, 8000);
 }
 
 function createLeaf() {
-
     let leaf = document.createElement("img");
 
     leaf.src = "images/leaf.png";
@@ -439,20 +404,28 @@ function createLeaf() {
     effects.appendChild(leaf);
 
     setTimeout(function() {
-        if (leaf.parentNode == effects) {
-            effects.removeChild(leaf);
-        }
+        effects.removeChild(leaf);
     }, 7000);
 }
 
 // Ending
-
 get("finishButton").addEventListener("click", function() {
-
     clearInterval(leafTimer);
+    get("finishButton").style.display = "none";
 
+    let chosenValues = "";
+
+    for (let i = 0; i < valueButtons.length; i++) {
+        if (valueButtons[i].className == "valueButton selected") {
+            if (chosenValues != "") {
+                chosenValues += ", ";
+            }
+            chosenValues += valueButtons[i].innerHTML;
+        }
+    }
+
+    get("finalValues").innerHTML = "The values you carried through life: " + chosenValues;
     get("ending").style.display = "flex";
-
 });
 
 get("restartButton").addEventListener("click", function() {
