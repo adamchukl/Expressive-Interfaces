@@ -1,0 +1,668 @@
+
+/* General layout */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #17120f;
+    color: #f5e7d0;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#experience {
+    position: relative;
+    width: 100vw;
+    height: 56.25vw;
+    max-width: 177.78vh;
+    max-height: 100vh;
+    overflow: hidden;
+}
+
+button {
+    background-color: rgba(35, 25, 18, 0.85);
+    color: #f5e7d0;
+    border: 1px solid #c8a97c;
+    padding: 12px 20px;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #94734e;
+}
+
+button:focus-visible {
+    outline: 2px solid #e5bd7d;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* Full-screen elements */
+
+#elevatorBackground,
+#sceneImage,
+#overlay,
+#scene,
+#sceneShade,
+.floorContent,
+#effects,
+#elevatorDoors,
+#ending {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#elevatorBackground,
+#sceneImage {
+    object-fit: cover;
+}
+
+#controlPanel,
+#scene,
+.floorContent,
+#elevatorDoors,
+#ending {
+    display: none;
+}
+
+/* Introduction */
+
+#overlay {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+#intro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    text-align: center;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 7vw;
+    font-weight: normal;
+    letter-spacing: 6px;
+    text-shadow: 0 2px 12px black;
+}
+
+#intro p {
+    margin: 15px 0;
+}
+
+#startButton {
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+#bottomMessage {
+    position: absolute;
+    bottom: 5%;
+    width: 100%;
+    text-align: center;
+    font-style: italic;
+    text-shadow: 0 2px 5px black;
+}
+
+#soundButton {
+    position: absolute;
+    top: 3%;
+    right: 2%;
+    z-index: 30;
+    font-size: 12px;
+}
+
+/* Elevator control panel */
+
+#controlPanel {
+    position: absolute;
+    top: 26%;
+    left: 66.1%;
+    width: 5.8%;
+    height: 38%;
+    background: linear-gradient(90deg, #765032, #b38a55, #89613c);
+    border: 2px solid #b58b57;
+    border-radius: 5px;
+}
+
+#floorDisplay {
+    position: absolute;
+    top: 7%;
+    left: 14%;
+    width: 72%;
+    height: 14%;
+    background-color: #29231d;
+    color: #f4c477;
+    font-family: monospace;
+    font-size: 1.6vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#floorButtons {
+    position: absolute;
+    top: 30%;
+    left: 12%;
+    width: 76%;
+    height: 45%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.floorButton {
+    width: 42%;
+    height: 18%;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #806347;
+    font-size: 0.9vw;
+}
+
+.floorButton:disabled {
+    background-color: #493a2c;
+    color: #8a7965;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+.floorButton:not(:disabled):hover,
+.floorButton.active {
+    background-color: #e5bd7d;
+    color: #30251c;
+    opacity: 1;
+    box-shadow: 0 0 12px #e5bd7d;
+}
+#direction {
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    text-align: center;
+    font-size: 1vw;
+}
+
+/* Scene layout */
+
+#scene {
+    z-index: 5;
+}
+
+#sceneShade {
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        transparent 45%,
+        transparent 65%,
+        rgba(0, 0, 0, 0.6)
+    );
+    pointer-events: none;
+}
+
+#sceneInformation {
+    position: absolute;
+    top: 7%;
+    left: 5%;
+    width: 48%;
+    z-index: 2;
+    pointer-events: none;
+    text-shadow: 0 2px 8px black;
+}
+
+#sceneTitle {
+    font-size: 4vw;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+#sceneDescription {
+    font-size: 1.4vw;
+    line-height: 1.5;
+}
+
+#effects {
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#reflection {
+    position: absolute;
+    bottom: 7%;
+    left: 5%;
+    width: 65%;
+    font-size: 1.4vw;
+    font-style: italic;
+    line-height: 1.5;
+    text-shadow: 0 2px 6px black;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#returnButton {
+    position: absolute;
+    bottom: 5%;
+    right: 5%;
+    z-index: 3;
+}
+
+/* Elevator doors */
+
+#elevatorDoors {
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#leftDoor,
+#rightDoor {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background-image: url("../images/doorTexture.png");
+    background-size: 200% 100%;
+    transition: transform 1.5s;
+}
+
+#leftDoor {
+    left: 0;
+    background-position: left center;
+}
+
+#rightDoor {
+    right: 0;
+    background-position: right center;
+}
+
+/* Ground floor: Beginning */
+
+#holdButton {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    touch-action: none;
+    user-select: none;
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    50% {
+        box-shadow: 0 0 25px #e5bd7d;
+    }
+}
+
+/* Floor 1: Childhood */
+
+.object {
+    position: absolute;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 20px;
+    animation: hotspotGlow 3s infinite;
+}
+
+.object:hover {
+    background-color: rgba(255, 220, 150, 0.1);
+    box-shadow: 0 0 25px rgba(255, 220, 150, 0.7);
+}
+
+@keyframes hotspotGlow {
+    50% {
+        box-shadow: 0 0 20px rgba(255, 220, 150, 0.35);
+    }
+}
+
+#airplaneObject {
+    top: 67%;
+    left: 16%;
+    width: 11%;
+    height: 10%;
+}
+
+#blocksObject {
+    top: 43%;
+    left: 40%;
+    width: 30%;
+    height: 30%;
+}
+
+.flyingPlane {
+    position: absolute;
+    top: 67%;
+    left: 16%;
+    width: 11%;
+    animation: fly 2s forwards;
+}
+
+@keyframes fly {
+    to {
+        transform: translate(65vw, -25vh) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+.collectedBlock {
+    position: absolute;
+    bottom: 18%;
+    width: 7%;
+    animation: appear 0.5s;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Floor 2: Adolescence */
+
+#valuesContainer {
+    position: absolute;
+    top: 32%;
+    right: 6%;
+    width: 38%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.valueButton {
+    border-radius: 25px;
+    font-size: 1.1vw;
+}
+
+.selected,
+.selected:hover {
+    background-color: #e5bd7d;
+    color: #30251c;
+}
+
+/* Floor 3: Adulthood */
+
+#taskContainer {
+    position: absolute;
+    top: 35%;
+    right: 6%;
+    width: 32%;
+    padding: 20px;
+    background-color: rgba(25, 25, 30, 0.85);
+    border: 1px solid #aaa;
+}
+
+#taskContainer h3 {
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+#taskButton {
+    width: 100%;
+}
+
+.paperStack {
+    position: absolute;
+    width: 13%;
+    animation: appear 0.3s;
+}
+
+/* Floor 4: Middle Age */
+
+#memoryContainer {
+    position: absolute;
+    top: 30%;
+    left: 15%;
+    width: 70%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.memoryButton {
+    position: relative;
+    width: 28%;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+.memoryButton:hover {
+    background-color: transparent;
+    transform: translateY(-8px);
+}
+
+.memoryFrame {
+    position: relative;
+    width: 100%;
+    display: block;
+}
+
+.memoryPhoto {
+    position: absolute;
+    top: 9%;
+    left: 15%;
+    width: 70%;
+    height: 69%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.memoryLabel {
+    position: absolute;
+    bottom: 12%;
+    left: 0;
+    width: 100%;
+    color: #544438;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+/* Floor 5: Old Age */
+
+#stillnessMessage {
+    position: absolute;
+    top: 45%;
+    left: 15%;
+    width: 70%;
+    text-align: center;
+    font-size: 2.5vw;
+    font-style: italic;
+    text-shadow: 0 2px 8px black;
+}
+
+.fallingLeaf {
+    position: absolute;
+    top: -15%;
+    width: 5%;
+    animation: fall 7s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translate(15vw, 110vh) rotate(300deg);
+        opacity: 0;
+    }
+}
+
+#finishButton {
+    position: absolute;
+    bottom: 15%;
+    right: 5%;
+    display: none;
+}
+
+/* Ending */
+
+#ending {
+    z-index: 25;
+    background-color: rgba(20, 15, 12, 0.85);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8%;
+    gap: 20px;
+}
+
+#ending h2 {
+    font-size: 4vw;
+    font-weight: normal;
+}
+
+/* Responsive design */
+
+@media screen and (max-width: 900px) {
+
+    button {
+        padding: 7px 10px;
+    }
+
+    #holdButton {
+        width: 80px;
+        height: 80px;
+    }
+
+    #taskContainer {
+        padding: 10px;
+    }
+}
+
+@media screen and (max-width: 600px) and (orientation: portrait) {
+
+    #experience {
+        width: 100%;
+        height: 85vh;
+        max-width: none;
+        max-height: none;
+    }
+
+    h1 {
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+
+    #controlPanel {
+        left: auto;
+        right: 5%;
+        top: 30%;
+        width: 72px;
+        height: 250px;
+    }
+
+    #floorDisplay {
+        font-size: 20px;
+    }
+
+    .floorButton,
+    #direction {
+        font-size: 13px;
+    }
+
+    #sceneInformation {
+        top: 12%;
+        width: 85%;
+    }
+
+    #sceneTitle {
+        font-size: 32px;
+    }
+
+    #sceneDescription,
+    #reflection {
+        font-size: 15px;
+    }
+
+    #sceneImage.childhoodBackground {
+        object-fit: contain;
+        background-color: #30251c;
+    }
+
+    #airplaneObject {
+        top: 55%;
+        left: 16%;
+        width: 11%;
+        height: 5%;
+    }
+
+    #blocksObject {
+        top: 47%;
+        left: 40%;
+        width: 30%;
+        height: 12%;
+    }
+
+    .flyingPlane {
+        top: 55%;
+    }
+
+    #valuesContainer,
+    #taskContainer {
+        top: 38%;
+        right: 10%;
+        width: 80%;
+    }
+
+    .valueButton {
+        font-size: 14px;
+    }
+
+    #memoryContainer {
+        top: 40%;
+        left: 5%;
+        width: 90%;
+    }
+
+    .memoryLabel {
+        font-size: 10px;
+    }
+
+    #stillnessMessage {
+        font-size: 24px;
+    }
+
+    #reflection {
+        bottom: 15%;
+        width: 85%;
+    }
+
+    #finishButton {
+        bottom: 23%;
+    }
+
+    #ending h2 {
+        font-size: 30px;
+    }
+}
+

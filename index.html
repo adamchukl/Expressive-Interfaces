@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONE WAY UP | Life Elevator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div id="experience">
+
+    <!-- Elevator background -->
+    <img id="elevatorBackground" src="images/elevator.png" alt="Elevator">
+    <div id="overlay"></div>
+
+    <!-- Introduction -->
+    <div id="intro">
+        <p class="eyebrow">AN INTERACTIVE EXPERIENCE</p>
+        <h1>ONE WAY UP</h1>
+        <p>A journey through the floors of life.</p>
+        <button id="startButton">Begin Journey</button>
+    </div>
+
+    <!-- Elevator control panel -->
+    <div id="controlPanel">
+        <div id="floorDisplay">G</div>
+
+        <div id="floorButtons">
+            <button class="floorButton" id="floor4" disabled>4</button>
+            <button class="floorButton" id="floor5" disabled>5</button>
+            <button class="floorButton" id="floor2" disabled>2</button>
+            <button class="floorButton" id="floor3" disabled>3</button>
+            <button class="floorButton" id="floor0">G</button>
+            <button class="floorButton" id="floor1" disabled>1</button>
+        </div>
+
+        <p id="direction">↑</p>
+    </div>
+
+    <p id="bottomMessage">Every floor holds a chapter of life.</p>
+
+    <!-- Life stages -->
+    <div id="scene">
+        <img id="sceneImage" src="images/ground.png" alt="Life stage">
+        <div id="sceneShade"></div>
+        <div id="sceneInformation">
+            <p id="sceneFloor" class="eyebrow"></p>
+            <h2 id="sceneTitle"></h2>
+            <p id="sceneDescription"></p>
+        </div>
+
+        <!-- Ground floor: Beginning -->
+        <div class="floorContent">
+            <button id="holdButton">Hold to begin</button>
+        </div>
+
+        <!-- Floor 1: Childhood -->
+        <div class="floorContent">
+            <button id="airplaneObject" class="object" aria-label="Fly paper airplane"></button>
+            <button id="blocksObject" class="object" aria-label="Collect building blocks"></button>
+        </div>
+
+        <!-- Floor 2: Adolescence -->
+        <div class="floorContent">
+            <div id="valuesContainer">
+                <button class="valueButton">Freedom</button>
+                <button class="valueButton">Creativity</button>
+                <button class="valueButton">Friendship</button>
+                <button class="valueButton">Ambition</button>
+                <button class="valueButton">Love</button>
+                <button class="valueButton">Adventure</button>
+                <button class="valueButton">Courage</button>
+                <button class="valueButton">Belonging</button>
+            </div>
+        </div>
+
+        <!-- Floor 3: Adulthood -->
+        <div class="floorContent">
+            <div id="taskContainer">
+                <h3>Today's responsibilities</h3>
+                <button id="taskButton">Reply to emails</button>
+            </div>
+        </div>
+
+        <!-- Floor 4: Middle Age -->
+        <div class="floorContent">
+            <div id="memoryContainer">
+                <button class="memoryButton">
+                    <img class="memoryPhoto" src="images/childhood.png" alt="Childhood">
+                    <img class="memoryFrame" src="images/polaroid.png" alt="">
+                    <span class="memoryLabel">?</span>
+                </button>
+
+                <button class="memoryButton">
+                    <img class="memoryPhoto" src="images/adolescence.png" alt="Adolescence">
+                    <img class="memoryFrame" src="images/polaroid.png" alt="">
+                    <span class="memoryLabel">?</span>
+                </button>
+
+                <button class="memoryButton">
+                    <img class="memoryPhoto" src="images/adulthood.png" alt="Adulthood">
+                    <img class="memoryFrame" src="images/polaroid.png" alt="">
+                    <span class="memoryLabel">?</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floor 5: Old Age -->
+        <div class="floorContent">
+            <p id="stillnessMessage">
+                There is no need to hurry anymore.
+            </p>
+            <button id="finishButton">Finish Journey</button>
+        </div>
+
+        <!-- Animated objects -->
+        <div id="effects"></div>
+
+        <!-- Reflection message -->
+        <p id="reflection"></p>
+        <button id="returnButton">Return to Elevator</button>
+
+    </div>
+
+    <!-- Elevator doors -->
+    <div id="elevatorDoors">
+        <div id="leftDoor"></div>
+        <div id="rightDoor"></div>
+    </div>
+
+    <!-- Ending -->
+    <div id="ending">
+        <p class="eyebrow">THE FINAL FLOOR</p>
+        <h2>Life was never about reaching the top.</h2>
+        <p>It was about everything that happened along the way.</p>
+        <button id="restartButton">Experience Again</button>
+    </div>
+
+    <button id="soundButton">Sound On</button>
+
+    <!-- Audio -->
+    <audio id="dingSound" src="audio/ding.mp3"></audio>
+    <audio id="doorSound" src="audio/doors.mp3"></audio>
+    <audio id="elevatorSound" src="audio/elevatorHum.mp3" loop></audio>
+    <audio id="childhoodSound" src="audio/childhood.mp3" loop></audio>
+    <audio id="adolescenceSound" src="audio/adolescence.mp3" loop></audio>
+    <audio id="clockSound" src="audio/clock.mp3" loop></audio>
+    <audio id="middleAgeSound" src="audio/middleAge.mp3" loop></audio>
+    <audio id="oceanSound" src="audio/ocean.mp3" loop></audio>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
